@@ -1,0 +1,36 @@
+# MoodBoard AI
+
+Enter how you're feeling and get a personalized vibe — music recommendations, activities, and an affirmation matched to your mood.
+
+Built with React, Node.js/Express, and the Anthropic Claude API.
+
+## Setup
+
+### Prerequisites
+- Node.js
+- Anthropic API key from console.anthropic.com
+
+### Backend
+```bash
+cd server
+npm install
+echo "ANTHROPIC_API_KEY=your_key_here" > .env
+node index.js
+```
+
+### Frontend
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173
+
+## How it works
+
+1. User types a mood into the frontend
+2. React sends it to the Express backend at `/api/mood`
+3. The backend calls Claude with a structured prompt
+4. Claude returns a JSON object with songs, activities, affirmation, and a color
+5. The frontend renders the results styled with that color
